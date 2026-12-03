@@ -17,3 +17,17 @@ def test_language_without_numtag_writer_falls_back_to_number_parser():
 
 def test_numtag_writer_reads_long_scale():
     assert _spoken("en-US", 10**9, short_scale=False) == ["one thousand million"]
+
+
+def test_form_without_numtag_writer_falls_back_to_number_parser():
+    # numtag 0.60.0a4 writes Occitan cardinals only, and raises a plain ValueError
+    assert _spoken("oc-FR", 3, ordinals=True) == ["tresen"]
+
+
+def test_digits_when_no_library_has_words(monkeypatch):
+    def no_words(*args, **kwargs):
+        raise ValueError("no words")
+    # another test module reloads the package, so patch the globals this class reads
+    monkeypatch.setitem(CountSkill.speak_n.__globals__, "spell", no_words)
+    monkeypatch.setitem(CountSkill.speak_n.__globals__, "pronounce_number", no_words)
+    assert _spoken("da-DK", 10**21) == [str(10**21)]
