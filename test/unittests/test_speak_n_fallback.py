@@ -22,5 +22,6 @@ def test_numtag_writer_reads_long_scale():
 def test_number_above_the_writer_maximum_is_spoken_as_digits(monkeypatch):
     def no_words(*args, **kwargs):
         raise ValueError("da: no words name a number above 999999999999999999999")
-    monkeypatch.setattr("ovos_skill_count.spell", no_words)
+    # another test module reloads the package, so patch the globals this class reads
+    monkeypatch.setitem(CountSkill.speak_n.__globals__, "spell", no_words)
     assert _spoken("da-DK", 10**21) == [str(10**21)]
