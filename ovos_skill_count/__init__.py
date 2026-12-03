@@ -38,11 +38,14 @@ class CountSkill(OVOSSkill):
                          form=SpokenForm.ORDINAL if ordinals else SpokenForm.CARDINAL,
                          scale=Scale.SHORT if short_scale else Scale.LONG)[0].text
         except UnsupportedLanguageError:
-            # numtag has no writer for this language (fa, oc)
+            # numtag has no writer for this language (fa)
             try:
                 text = pronounce_number(i, lang=lang, short_scale=short_scale, ordinals=ordinals)
             except Exception:
                 text = str(i)
+        except ValueError:
+            # the language has no words for a number this large
+            text = str(i)
         self.speak(text)
 
     @staticmethod

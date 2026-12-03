@@ -17,3 +17,10 @@ def test_language_without_numtag_writer_falls_back_to_number_parser():
 
 def test_numtag_writer_reads_long_scale():
     assert _spoken("en-US", 10**9, short_scale=False) == ["one thousand million"]
+
+
+def test_number_above_the_writer_maximum_is_spoken_as_digits(monkeypatch):
+    def no_words(*args, **kwargs):
+        raise ValueError("da: no words name a number above 999999999999999999999")
+    monkeypatch.setattr("ovos_skill_count.spell", no_words)
+    assert _spoken("da-DK", 10**21) == [str(10**21)]
