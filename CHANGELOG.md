@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.3a1](https://github.com/OpenVoiceOS/ovos-skill-count/tree/0.7.3a1) (2026-12-03)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-count/compare/0.7.2a1...0.7.3a1)
+
+**Merged pull requests:**
+
+- fix: fall back when numtag has no words for a number [\#147](https://github.com/OpenVoiceOS/ovos-skill-count/pull/147) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.2a1](https://github.com/OpenVoiceOS/ovos-skill-count/tree/0.7.2a1) (2026-11-27)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-count/compare/0.7.1a2...0.7.2a1)
