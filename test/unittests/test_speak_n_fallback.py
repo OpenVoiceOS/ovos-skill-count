@@ -20,8 +20,14 @@ def test_numtag_writer_reads_long_scale():
 
 
 def test_form_without_numtag_writer_falls_back_to_number_parser():
-    # numtag 0.60.0a4 writes Occitan cardinals only, and raises a plain ValueError
-    assert _spoken("oc-FR", 3, ordinals=True) == ["tresen"]
+    # numtag writes no Aragonese ordinal and raises UnsupportedFormError
+    assert _spoken("an", 3, ordinals=True) == [pronounce_number(3, lang="an", ordinals=True)]
+
+
+def test_numtag_writes_occitan_ordinals():
+    # numtag oc lexicon: "tèrç" (IEA, Gramatica occitana, p. 37) is the
+    # written form; "tresen" stays a parsed variant
+    assert _spoken("oc-FR", 3, ordinals=True) == ["tèrç"]
 
 
 def test_digits_when_no_library_has_words(monkeypatch):
