@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.3a2](https://github.com/OpenVoiceOS/ovos-skill-count/tree/0.7.3a2) (2026-12-04)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-count/compare/0.7.3a1...0.7.3a2)
+
+**Merged pull requests:**
+
+- test: Occitan ordinals come from numtag; fallback test uses Aragonese [\#150](https://github.com/OpenVoiceOS/ovos-skill-count/pull/150) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.3a1](https://github.com/OpenVoiceOS/ovos-skill-count/tree/0.7.3a1) (2026-12-03)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-count/compare/0.7.2a1...0.7.3a1)
@@ -383,10 +391,6 @@
 ## [0.0.6a2](https://github.com/OpenVoiceOS/ovos-skill-count/tree/0.0.6a2) (2026-08-01)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-count/compare/0.0.6a1...0.0.6a2)
-
-**Merged pull requests:**
-
-- docs: rewrite README in Simplified Technical English [\#45](https://github.com/OpenVoiceOS/ovos-skill-count/pull/45) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.0.6a1](https://github.com/OpenVoiceOS/ovos-skill-count/tree/0.0.6a1) (2026-07-18)
 
