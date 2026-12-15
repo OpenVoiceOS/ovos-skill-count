@@ -20,7 +20,7 @@ Say one of these to start the skill:
 
 These utterances need matching `*.intent` files in your locale directory.
 
-The skill extracts a number from the utterance with `ovos-number-parser`, then speaks each number up to that limit with `pronounce_number`. It supports short and long scales, and cardinal or ordinal formats, depending on the configured language. If the user asks for infinite counting, the skill counts without a limit until stopped.
+The skill extracts a number from the utterance with `numtag`, then speaks each number up to that limit with `numtag.spell`. It supports short and long scales, and cardinal or ordinal formats, depending on the configured language. If the user asks for infinite counting, the skill counts without a limit until stopped.
 
 The skill implements `can_stop()` and `stop_session()` with OVOS session management. Say one of these to stop a count in progress:
 
@@ -30,7 +30,7 @@ The skill implements `can_stop()` and `stop_session()` with OVOS session managem
 
 ## Related projects
 
-* [OpenVoiceOS/ovos-number-parser](https://github.com/OpenVoiceOS/ovos-number-parser) — parses and pronounces numbers; this skill uses it to read numbers aloud.
+* [TigreGotico/numtag](https://github.com/TigreGotico/numtag) — reads and writes numbers; [OpenVoiceOS/ovos-number-parser](https://github.com/OpenVoiceOS/ovos-number-parser) writes the Aragonese ordinals.
 
 ## License
 

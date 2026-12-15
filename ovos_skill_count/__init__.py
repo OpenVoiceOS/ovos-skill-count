@@ -2,9 +2,9 @@ import time
 from fractions import Fraction
 from typing import Dict
 
-from numtag import NumberMention, Reason, Scale, SpokenForm, spell, tag_numbers
+from numtag import NumberMention, Reason, Scale, SpokenForm, UnsupportedFormError, spell, tag_numbers
 from ovos_bus_client import SessionManager, Session, Message
-from ovos_number_parser import pronounce_number
+from ovos_number_parser import pronounce_number  # TODO numtag: an ordinals (no numtag writer)
 from ovos_utils import classproperty
 from ovos_utils.process_utils import RuntimeRequirements
 from ovos_workshop.decorators import intent_handler
@@ -37,13 +37,9 @@ class CountSkill(OVOSSkill):
             text = spell(str(i), lang,
                          form=SpokenForm.ORDINAL if ordinals else SpokenForm.CARDINAL,
                          scale=Scale.SHORT if short_scale else Scale.LONG)[0].text
-        except ValueError:
-            # numtag has no writer for the language (fa), no such form (an ordinals),
-            # or no words for a number this large
-            try:
-                text = pronounce_number(i, lang=lang, short_scale=short_scale, ordinals=ordinals)
-            except Exception:
-                text = str(i)
+        except UnsupportedFormError:
+            # numtag has no Aragonese ordinal
+            text = pronounce_number(i, lang=lang, short_scale=short_scale, ordinals=ordinals)
         self.speak(text)
 
     @staticmethod
