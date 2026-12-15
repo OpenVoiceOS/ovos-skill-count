@@ -4,7 +4,7 @@ from typing import Dict
 
 from numtag import NumberMention, Reason, Scale, SpokenForm, spell, tag_numbers
 from ovos_bus_client import SessionManager, Session, Message
-from ovos_number_parser import pronounce_number
+from ovos_number_parser import pronounce_number  # TODO numtag RBNF writers
 from ovos_utils import classproperty
 from ovos_utils.process_utils import RuntimeRequirements
 from ovos_workshop.decorators import intent_handler
