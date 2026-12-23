@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.7.3a3](https://github.com/OpenVoiceOS/ovos-skill-count/tree/0.7.3a3) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-count/compare/0.7.3a2...0.7.3a3)
+
+**Merged pull requests:**
+
+- test: expect the Occitan ordinal "tresen", the form the grammars recommend [\#155](https://github.com/OpenVoiceOS/ovos-skill-count/pull/155) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- translate\(da-DK\): add count\_to\_n.blacklist [\#152](https://github.com/OpenVoiceOS/ovos-skill-count/pull/152) ([andlo](https://github.com/andlo))
+
 ## [0.7.3a2](https://github.com/OpenVoiceOS/ovos-skill-count/tree/0.7.3a2) (2026-12-04)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-count/compare/0.7.3a1...0.7.3a2)
@@ -379,10 +388,6 @@
 ## [0.0.6a4](https://github.com/OpenVoiceOS/ovos-skill-count/tree/0.0.6a4) (2026-08-12)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-count/compare/0.0.6a3...0.0.6a4)
-
-**Merged pull requests:**
-
-- test: add golden-utterance e2e suite \(en-US\) [\#48](https://github.com/OpenVoiceOS/ovos-skill-count/pull/48) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.0.6a3](https://github.com/OpenVoiceOS/ovos-skill-count/tree/0.0.6a3) (2026-08-10)
 

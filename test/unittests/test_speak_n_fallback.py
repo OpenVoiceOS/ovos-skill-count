@@ -25,9 +25,9 @@ def test_form_without_numtag_writer_falls_back_to_number_parser():
 
 
 def test_numtag_writes_occitan_ordinals():
-    # numtag oc lexicon: "tèrç" (IEA, Gramatica occitana, p. 37) is the
-    # written form; "tresen" stays a parsed variant
-    assert _spoken("oc-FR", 3, ordinals=True) == ["tèrç"]
+    # Carrera, Elements bàsics de llengua occitana (2010), p. 12: "Els ordinals es formen,
+    # amb l'excepció de primièr i de segond, amb el sufix -en: tresen, seten, centen..."
+    assert _spoken("oc-FR", 3, ordinals=True) == ["tresen"]
 
 
 def test_digits_when_no_library_has_words(monkeypatch):
