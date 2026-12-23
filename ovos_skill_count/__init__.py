@@ -4,7 +4,6 @@ from typing import Dict
 
 from numtag import NumberMention, Reason, Scale, SpokenForm, spell, tag_numbers
 from ovos_bus_client import SessionManager, Session, Message
-from ovos_number_parser import pronounce_number  # TODO numtag RBNF writers
 from ovos_utils import classproperty
 from ovos_utils.process_utils import RuntimeRequirements
 from ovos_workshop.decorators import intent_handler
@@ -38,12 +37,9 @@ class CountSkill(OVOSSkill):
                          form=SpokenForm.ORDINAL if ordinals else SpokenForm.CARDINAL,
                          scale=Scale.SHORT if short_scale else Scale.LONG)[0].text
         except ValueError:
-            # numtag has no writer for the language (fa), no such form (an ordinals),
-            # or no words for a number this large
-            try:
-                text = pronounce_number(i, lang=lang, short_scale=short_scale, ordinals=ordinals)
-            except Exception:
-                text = str(i)
+            # no writer for the language, no such form (an ordinals) or no words
+            # for a number this large: the TTS engine reads the digits
+            text = str(i)
         self.speak(text)
 
     @staticmethod

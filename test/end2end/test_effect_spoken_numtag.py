@@ -29,8 +29,7 @@ ORDINALS = [
     ("sv-SE", "räkna till 3 med ordningstal", ["första", "andra", "tredje"]),
     # numtag tests/gold/eu.jsonl, Euskaltzaindia 18. araua: "lehen", "bigarren", "hirugarren"
     ("eu-ES", "zenbatu arte 3 erabiliz zenbaki ordinalak", ["lehen", "bigarren", "hirugarren"]),
-    # numtag tests/gold/pl.jsonl, CLDR RBNF pl masculine ordinals. numtag and
-    # ovos-number-parser give the same words here, so the row is a guard.
+    # numtag tests/gold/pl.jsonl, CLDR RBNF pl masculine ordinals
     ("pl-PL", "policz do 3 liczbami porządkowymi", ["pierwszy", "drugi", "trzeci"]),
 ]
 

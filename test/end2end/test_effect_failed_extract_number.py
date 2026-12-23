@@ -1,12 +1,9 @@
 """Effect-checking end-to-end coverage for the failed-extraction path.
 
-``ovos_number_parser.extract_number`` returns ``False`` (not ``None``) when it
-finds no number in the utterance. ``handle_how_are_you_intent`` only guarded
-against ``None``, so a non-number utterance like "conta fino a banana" fell
-through the guard and the handler counted with ``number=False`` instead of
-speaking ``failed_extract_number`` -- the skill spoke nothing. This suite
-boots a real MiniCroft with it-IT active, drives that utterance, and asserts
-the dialog is actually spoken.
+An utterance with no number, like "conta fino a banana", must speak
+``failed_extract_number`` and must not end in silence. This suite boots a real
+MiniCroft with it-IT active, drives that utterance, and asserts the dialog is
+actually spoken.
 """
 from ovos_bus_client.message import Message
 from ovos_bus_client.session import Session

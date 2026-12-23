@@ -2,7 +2,7 @@
 
 `da-DK/count_to_n.intent` carries `tæl for evigt`, and the handler decides
 forever mode with `voc_match(utterance, "infinity")`, not with the intent
-name. `extract_number("tæl for evigt", lang="da-DK")` returns `False`, so
+name. `tag_numbers("tæl for evigt", "da-DK")` returns an empty list, so
 the utterance brings no number: if `da-DK/infinity.voc` loses `for evigt`,
 the handler speaks `failed_extract_number` and the user never counts, while
 the intent still matches and every golden row still passes. #62 deletes
@@ -10,7 +10,7 @@ that line, so the line needs an assertion of its own.
 """
 import unittest
 
-from ovos_number_parser import extract_number
+from numtag import tag_numbers
 from ovos_utils.messagebus import FakeBus
 
 from ovos_skill_count import CountSkill
@@ -28,8 +28,7 @@ class TestTheDanishForeverPathResolves(unittest.TestCase):
 
     def test_the_forever_utterance_carries_no_number(self):
         """The reason the vocabulary decides this path and not the parser."""
-        self.assertIn(extract_number("tæl for evigt", lang="da-DK"),
-                      (False, None))
+        self.assertEqual(tag_numbers("tæl for evigt", "da-DK"), [])
 
     def test_every_forever_surface_matches_the_infinity_voc(self):
         for surface in FOREVER:

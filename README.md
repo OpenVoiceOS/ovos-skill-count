@@ -1,6 +1,6 @@
 # Count Skill
 
-CountSkill is a skill for [Open Voice OS (OVOS)](https://openvoiceos.org). It counts aloud from 1 to a number the user gives, or counts without a limit until stopped. It supports cardinal and ordinal formats and works offline, using [ovos-number-parser](https://github.com/OpenVoiceOS/ovos-number-parser) to extract and pronounce numbers.
+CountSkill is a skill for [Open Voice OS (OVOS)](https://openvoiceos.org). It counts aloud from 1 to a number the user gives, or counts without a limit until stopped. It supports cardinal and ordinal formats and works offline, using [numtag](https://github.com/TigreGotico/numtag) to read and speak numbers.
 
 ## Install
 
@@ -20,7 +20,7 @@ Say one of these to start the skill:
 
 These utterances need matching `*.intent` files in your locale directory.
 
-The skill extracts a number from the utterance with `ovos-number-parser`, then speaks each number up to that limit with `pronounce_number`. It supports short and long scales, and cardinal or ordinal formats, depending on the configured language. If the user asks for infinite counting, the skill counts without a limit until stopped.
+The skill extracts a number from the utterance with `numtag.tag_numbers`, then speaks each number up to that limit with `numtag.spell`. When numtag has no words for a number, the skill speaks the digits. It supports short and long scales, and cardinal or ordinal formats, depending on the configured language. If the user asks for infinite counting, the skill counts without a limit until stopped.
 
 The skill implements `can_stop()` and `stop_session()` with OVOS session management. Say one of these to stop a count in progress:
 
@@ -30,7 +30,7 @@ The skill implements `can_stop()` and `stop_session()` with OVOS session managem
 
 ## Related projects
 
-* [OpenVoiceOS/ovos-number-parser](https://github.com/OpenVoiceOS/ovos-number-parser) — parses and pronounces numbers; this skill uses it to read numbers aloud.
+* [TigreGotico/numtag](https://github.com/TigreGotico/numtag): reads and writes numbers. This skill uses it to understand the limit and to count aloud.
 
 ## License
 

@@ -41,7 +41,7 @@ def test_skill_is_loaded(minicroft):
 # a finite "count to N" target, the scale/number-kind modifiers, and the
 # unbounded "count forever"/"count infinitely" phrasings all route to the
 # single count_to_n.intent; the target is captured by the portable
-# "{number}" slot and parsed in-handler via ovos-number-parser, so both
+# "{number}" slot and parsed in-handler via numtag, so both
 # digit and word-form numbers work.
 @pytest.mark.parametrize("utterance", [
     "count to 3",
@@ -60,8 +60,8 @@ def test_en_us_count_intents(minicroft, utterance):
 @pytest.mark.parametrize("utterance, expected", [("count to 3", 3), ("count to five", 5)])
 def test_number_slot_parses_words_and_digits(minicroft, utterance, expected):
     """The "{number}" slot must resolve to the correct target for both
-    digit and word-form phrasings, via extract_number in the handler."""
-    from ovos_number_parser import extract_number
+    digit and word-form phrasings, via tag_numbers in the handler."""
+    from numtag import tag_numbers
 
     match = _assert_routed(minicroft, utterance)
     number = match.match_data.get("number")
@@ -70,7 +70,7 @@ def test_number_slot_parses_words_and_digits(minicroft, utterance, expected):
         try:
             number = int(number)
         except ValueError:
-            number = extract_number(number, lang=LANG)
+            number = int(tag_numbers(number, LANG)[-1].value)
     else:
-        number = extract_number(utterance, lang=LANG)
+        number = int(tag_numbers(utterance, LANG)[-1].value)
     assert number == expected, utterance
