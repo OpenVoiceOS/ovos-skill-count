@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.7.3a4](https://github.com/OpenVoiceOS/ovos-skill-count/tree/0.7.3a4) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-count/compare/0.7.3a3...0.7.3a4)
+
+**Merged pull requests:**
+
+- ci: publish the alpha when a fork pull request is merged [\#154](https://github.com/OpenVoiceOS/ovos-skill-count/pull/154) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- refactor: count aloud with numtag only [\#153](https://github.com/OpenVoiceOS/ovos-skill-count/pull/153) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.3a3](https://github.com/OpenVoiceOS/ovos-skill-count/tree/0.7.3a3) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-count/compare/0.7.3a2...0.7.3a3)
@@ -380,10 +389,6 @@
 ## [0.0.7a1](https://github.com/OpenVoiceOS/ovos-skill-count/tree/0.0.7a1) (2026-08-14)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-count/compare/0.0.6a4...0.0.7a1)
-
-**Merged pull requests:**
-
-- fix: modernize stop-topic assertions and shut down skill-loading test instances [\#51](https://github.com/OpenVoiceOS/ovos-skill-count/pull/51) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.0.6a4](https://github.com/OpenVoiceOS/ovos-skill-count/tree/0.0.6a4) (2026-08-12)
 
