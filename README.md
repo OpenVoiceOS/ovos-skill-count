@@ -1,37 +1,54 @@
 # Count Skill
+<!-- agent-hint
+covers: what the count skill does, how to install it and what to say
+source: ovos_skill_count/__init__.py, ovos_skill_count/locale/en-US/, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-CountSkill is a skill for [Open Voice OS (OVOS)](https://openvoiceos.org). It counts aloud from 1 to a number the user gives, or counts without a limit until stopped. It supports cardinal and ordinal formats and works offline, using [numtag](https://github.com/TigreGotico/numtag) to read and speak numbers.
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) skill counts aloud from 1 to the number that you say. It can also count until you say "stop".
 
 ## Install
 
 ```bash
-pip install ovos-skill-count
+uv pip install --prerelease=allow ovos-skill-count
 ```
 
-## Usage
+Use `--prerelease=allow` because these pages describe the alpha releases, and the stable release on PyPI is older.
+Run the command in the environment that runs OpenVoiceOS, then restart OpenVoiceOS.
+The skill needs no internet connection.
 
-Say one of these to start the skill:
+## What to say
 
-* "Count to 10"
-* "Can you count to twenty-five?"
-* "Start counting"
-* "Count infinitely"
-* "Count to the 5th"
+| You say | Result | It answers |
+| :--- | :--- | :--- |
+| "count to 3" | counts from 1 to 3 | "one", "two", "three" |
+| "count to 3 using ordinal numbers" | counts with ordinal numbers | "first", "second", "third" |
+| "can you count to twenty-five" | counts from 1 to 25 | each number in words |
+| "count forever" | counts until you stop it | each number in words |
+| "count to banana" | does not count | "I couldn't understand what number you wanted me to count up to" |
 
-These utterances need matching `*.intent` files in your locale directory.
+In other languages you say "contar até 10" (pt-PT), "cuenta hasta 10" (es-CO) or "compte jusqu'à 10" (fr-FR).
+To end a count, say "stop".
 
-The skill extracts a number from the utterance with `numtag.tag_numbers`, then speaks each number up to that limit with `numtag.spell`. When numtag has no words for a number, the skill speaks the digits. It supports short and long scales, and cardinal or ordinal formats, depending on the configured language. If the user asks for infinite counting, the skill counts without a limit until stopped.
+## Settings
 
-The skill implements `can_stop()` and `stop_session()` with OVOS session management. Say one of these to stop a count in progress:
+The skill has no settings.
 
-* "Stop"
-* "That's enough"
-* "Cancel"
+## Documentation
 
-## Related projects
+| Page | What you get there |
+| :--- | :--- |
+| [Voice commands](docs/voice-commands.md) | the sentences, the options, the languages and their limits |
+| [Counting](docs/counting.md) | how the skill reads the number, speaks the count and stops |
 
-* [TigreGotico/numtag](https://github.com/TigreGotico/numtag): reads and writes numbers. This skill uses it to understand the limit and to count aloud.
+The [technical manual](https://openvoiceos.github.io/beta-technical-manual/stop-pipeline/) explains how OpenVoiceOS stops a skill.
+
+## Credits
+
+[numtag](https://github.com/TigreGotico/numtag) reads and writes the numbers.
 
 ## License
 
-See [LICENSE](LICENSE).
+Apache-2.0. See [LICENSE](LICENSE).
