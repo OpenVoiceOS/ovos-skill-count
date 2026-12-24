@@ -1,51 +1,54 @@
-# 🧮 Count Skill 
+# Count Skill
+<!-- agent-hint
+covers: what the count skill does, how to install it and what to say
+source: ovos_skill_count/__init__.py, ovos_skill_count/locale/en-US/, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-**CountSkill** is a simple skill for [Open Voice OS (OVOS)](https://openvoiceos.org) that counts from 1 to any user-specified number — or even infinitely — speaking each number aloud. It supports both **cardinal** and **ordinal** formats and works offline thanks to `ovos-number-parser`.
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) skill counts aloud from 1 to the number that you say. It can also count until you say "stop".
 
-> 💡 this skill was made with the purpose of testing the stop pipeline and showing how to use `ovos-number-parser`
+## Install
 
----
+```bash
+uv pip install --prerelease=allow ovos-skill-count
+```
 
-## 🔧 Features
+Use `--prerelease=allow` because these pages describe the alpha releases, and the stable release on PyPI is older.
+Run the command in the environment that runs OpenVoiceOS, then restart OpenVoiceOS.
+The skill needs no internet connection.
 
-* 📢 Speaks numbers up to a given limit or infinitely
-* 🔢 Supports cardinal (e.g., one, two) and ordinal (e.g., first, second) formats
-* 🌍 Multilingual support (depending on the configured language)
-* 📴 Fully offline capable — no internet required
-* 🛑 Responds to stop requests mid-count
-* 🧠 Intelligent number extraction from natural language
+## What to say
 
----
+| You say | Result | It answers |
+| :--- | :--- | :--- |
+| "count to 3" | counts from 1 to 3 | "one", "two", "three" |
+| "count to 3 using ordinal numbers" | counts with ordinal numbers | "first", "second", "third" |
+| "can you count to twenty-five" | counts from 1 to 25 | each number in words |
+| "count forever" | counts until you stop it | each number in words |
+| "count to banana" | does not count | "I couldn't understand what number you wanted me to count up to" |
 
-## 🗣 Example Utterances
+In other languages you say "contar até 10" (pt-PT), "cuenta hasta 10" (es-CO) or "compte jusqu'à 10" (fr-FR).
+To end a count, say "stop".
 
-> These require matching `*.intent` files in your locale directory.
+## Settings
 
-* “Count to 10”
-* “Can you count to twenty-five?”
-* “Start counting”
-* “Count infinitely”
-* “Count to the 5th”
+The skill has no settings.
 
----
+## Documentation
 
-## 🧠 How It Works
+| Page | What you get there |
+| :--- | :--- |
+| [Voice commands](docs/voice-commands.md) | the sentences, the options, the languages and their limits |
+| [Counting](docs/counting.md) | how the skill reads the number, speaks the count and stops |
 
-* Extracts a number from user utterance using `ovos-number-parser`.
-* Speaks each number up to the limit using `pronounce_number`.
-* Optionally switches between short/long scales and ordinal/cardinal formats.
-* Allows interrupting via `stop` or other cancel commands.
+The [technical manual](https://openvoiceos.github.io/beta-technical-manual/stop-pipeline/) explains how OpenVoiceOS stops a skill.
 
-If the user requests **infinite counting**, the skill will count indefinitely until explicitly stopped.
+## Credits
 
----
+[numtag](https://github.com/TigreGotico/numtag) reads and writes the numbers.
 
-## 🛑 Stopping the Skill
+## License
 
-This skill implements `can_stop()` and `stop_session()` using OVOS session management. It can be interrupted with:
-
-* "Stop"
-* "That's enough"
-* "Cancel"
-
----
+Apache-2.0. See [LICENSE](LICENSE).
