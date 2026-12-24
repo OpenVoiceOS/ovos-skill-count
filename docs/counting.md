@@ -46,7 +46,7 @@ Each session has its own count. A stop from one session does not stop the count 
 ## One count for each session
 
 Do not start a second count in a session while a count runs.
-The two counts share one stop flag. They speak at the same time, and the first count that ends also stops the other one.
+The two counts share one stop flag. They run at the same time, so you hear their numbers mixed. The first count that ends also stops the other one.
 
 ---
 [← Prev](voice-commands.md) · [Home](index.md)
