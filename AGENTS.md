@@ -7,7 +7,7 @@ An OpenVoiceOS skill that counts aloud to a number, or until the user says "stop
 | Path | What it holds |
 | :--- | :--- |
 | `ovos_skill_count/__init__.py` | the whole skill: `CountSkill`, one intent handler, stop support |
-| `ovos_skill_count/locale/<lang>/` | `count_to_n.intent`, `.voc` files, `.dialog`, `.blacklist`, `number.entity` |
+| `ovos_skill_count/locale/<lang>/` | `count_to_n.intent`, `.voc` files and `.dialog`. Some languages also have `count_to_n.blacklist` and `number.entity` |
 | `ovos_skill_count/version.py` | the version, which the release workflows write |
 | `pyproject.toml` | dependencies, `test` extra, `opm.skill` entry point `ovos-skill-count.openvoiceos` |
 | `test/unittests/` | loading, number reading, vocabulary and locale file checks |
@@ -43,5 +43,6 @@ Tests and releases:
 ## Traps
 
 - "Count forever" mode comes from `infinity.voc`, not from the intent file. Each open-ended sample line needs a word from that file.
-- The count loop runs inside the handler and calls `time.sleep(1)`. A test must stop it or patch `time`.
+- The count loop runs inside the handler and calls `time.sleep(1)` after each number, so a test of a long count patches `time`.
+- A test of a count without a limit must stop it, from a patched `speak` or with the count on a thread.
 - The release workflows write `version.py` (`release_workflow.yml`, `publish_stable.yml`). Do not edit it by hand.

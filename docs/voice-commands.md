@@ -25,7 +25,8 @@ The `{number}` slot in a sample line takes the number that you say.
 
 ## Options
 
-You add an option to the end of a sentence. The skill finds the option words in a `.voc` file of the language.
+In the English sample lines, the options go at the end of the sentence.
+The skill finds the option words in a `.voc` file of the language.
 Without an option, the skill counts with cardinal numbers.
 
 | Option | English example | Vocabulary file |
