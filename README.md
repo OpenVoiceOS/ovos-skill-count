@@ -43,6 +43,8 @@ The skill has no settings.
 | [Voice commands](docs/voice-commands.md) | the sentences, the options, the languages and their limits |
 | [Counting](docs/counting.md) | how the skill reads the number, speaks the count and stops |
 
+The [technical manual](https://openvoiceos.github.io/beta-technical-manual/stop-pipeline/) explains how OpenVoiceOS stops a skill.
+
 ## Credits
 
 [numtag](https://github.com/TigreGotico/numtag) reads and writes the numbers.

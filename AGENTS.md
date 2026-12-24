@@ -30,7 +30,7 @@ python3 docs/check_examples.py         # documentation tables
 Locale files:
 
 - `@intent_handler` names each `.intent` file, and `speak_dialog` names each `.dialog` file (`test_resource_names.py`).
-- A locale file holds no line twice after case, punctuation and spaces fold (`test_locale_lines_are_token_unique.py`).
+- A `.voc`, `.intent` or `.dialog` file holds no line twice after case, punctuation and spaces fold (`test_locale_lines_are_token_unique.py`).
 
 Tests and releases:
 
@@ -39,9 +39,9 @@ Tests and releases:
 - Each locale ships each `.intent` file of `en-US` (`test_golden_utterances.py`).
 - At least 85 % of the routing checks pass (`ovoscope_min_routing_rate` in `pyproject.toml`).
 - The `en-US` locale exists (`.github/workflows/skill-check.yml`).
-- Do not edit `version.py` by hand.
 
 ## Traps
 
-- "Count forever" mode comes from `infinity.voc`, not from the intent file. A new open-ended sample line needs a word from that file.
+- "Count forever" mode comes from `infinity.voc`, not from the intent file. Each open-ended sample line needs a word from that file.
 - The count loop runs inside the handler and calls `time.sleep(1)`. A test must stop it or patch `time`.
+- The release workflows write `version.py` (`release_workflow.yml`, `publish_stable.yml`). Do not edit it by hand.

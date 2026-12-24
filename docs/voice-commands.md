@@ -38,12 +38,16 @@ Without an option, the skill counts with cardinal numbers.
 The long scale and the short scale give different names to large numbers, from a thousand million up.
 A scale option sets how the skill reads your number and how it says the numbers.
 
-The `de-DE` sample lines write "in langer skala" and "in kurzer skala". These words are not in `long_scale.voc` or `short_scale.voc`, so the skill ignores them.
+The `de-DE` sample lines write "in langer skala", "in kurzer skala", "mittels langer skala" and "mittels kurzer skala".
+The `oc-FR` sample lines write "amb l'escala longa" and "amb l'escala corta".
+These words do not match `long_scale.voc` or `short_scale.voc`, so the skill ignores them.
+In `oc-FR`, "en escala longa" and "en escala corta" work.
 
 ## Languages
 
 A count without a limit needs a word from `infinity.voc` in your sentence.
 Some sample lines of the intent hold no such word. For those lines, the skill says that it did not understand the number.
+Issue [#8](https://github.com/OpenVoiceOS/ovos-skill-count/issues/8) reports that "count infinitely" does not count until you say "stop".
 
 The table gives one sentence for each case. "none" in the last column means that each sample line without a limit works.
 "not available" means that no sample line without a limit works.

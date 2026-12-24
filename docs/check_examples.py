@@ -97,6 +97,35 @@ def quoted(cell):
     return re.findall(r'"([^"]+)"', cell)
 
 
+def effect(sentence, words):
+    """An effect test gives this list for this sentence."""
+    spoken_list = "[" + ", ".join(f'"{w}"' for w in words) + "]"
+    return re.search(rf'"{re.escape(sentence)}"[^\[\]]*{re.escape(spoken_list)}', spoken) is not None
+
+
+def count_end(sentence):
+    """The last number of an English sentence on the pages."""
+    values = {"one": 1, "three": 3, "twenty-five": 25}
+    found = [int(w) if w.isdigit() else values[w]
+             for w in sentence.split() if w.isdigit() or w in values]
+    return found[-1] if found else None
+
+
+def check_result(sentence, result):
+    """A "Result" cell agrees with the sentence and its vocabulary words."""
+    end = re.fullmatch(r"counts from 1 to (\d+)", result)
+    endless = has_voc(sentence, "en-US", "infinity")
+    if end:
+        ok = not endless and count_end(sentence) == int(end[1])
+    elif result == "counts until you stop it":
+        ok = endless
+    elif result == "counts with ordinal numbers":
+        ok = not endless and has_voc(sentence, "en-US", "ordinal")
+    else:
+        ok = result == "does not count" and not endless and count_end(sentence) is None
+    check(ok, f"'{sentence}' does not give '{result}'")
+
+
 # --- package, entry point, handler --------------------------------------
 project = tomllib.loads(read("pyproject.toml"))["project"]
 source = read("ovos_skill_count/__init__.py")
@@ -120,13 +149,11 @@ dialog = lines(LOCALE / "en-US" / "failed_extract_number.dialog")
 for say, result, answer in rows("README.md", "What to say"):
     sentence = quoted(say)[0]
     check(is_sample(sentence, "en-US"), f"README: '{sentence}' is no en-US sample")
-    for word in quoted(answer):
-        check(word in dialog or f'"{word}"' in spoken,
-              f"README: '{word}' is in no dialog file and no effect test")
-    if "ordinal" in sentence:
-        check(has_voc(sentence, "en-US", "ordinal"), f"README: '{sentence}' is not ordinal")
-    if "until you stop" in result:
-        check(has_voc(sentence, "en-US", "infinity"), f"README: '{sentence}' has no infinity word")
+    words = quoted(answer)
+    if words:
+        check(all(w in dialog for w in words) or effect(sentence, words),
+              f"README: no dialog file and no effect test gives {words} for '{sentence}'")
+    check_result(sentence, result)
 other = read("README.md").split("In other languages you say", 1)[1].split("\n", 1)[0]
 for sentence, lang in re.findall(r'"([^"]+)" \(([\w-]+)\)', other):
     check(is_sample(sentence, lang), f"README: '{sentence}' is no {lang} sample")
@@ -135,17 +162,41 @@ for sentence, lang in re.findall(r'"([^"]+)" \(([\w-]+)\)', other):
 for say, does in rows("docs/voice-commands.md", "English sentences"):
     sentence = quoted(say)[0]
     check(is_sample(sentence, "en-US"), f"English: '{sentence}' is no sample")
-    check(has_voc(sentence, "en-US", "infinity") == ("until you stop" in does),
-          f"English: '{sentence}' does not '{does}'")
+    check_result(sentence, does)
 for _, example, voc in rows("docs/voice-commands.md", "Options"):
     sentence, voc = quoted(example)[0], voc.strip("`").removesuffix(".voc")
     check(is_sample(sentence, "en-US"), f"Options: '{sentence}' is no sample")
     check(has_voc(sentence, "en-US", voc), f"Options: '{sentence}' has no {voc} word")
 
-# --- the German scale words ----------------------------------------------
-for sentence, voc in (("in langer skala", "long_scale"), ("in kurzer skala", "short_scale")):
-    check(any(s.endswith(sentence) for s in samples("de-DE")), f"de-DE: no sample with '{sentence}'")
-    check(not has_voc(sentence, "de-DE", voc), f"de-DE: '{sentence}' matches {voc}.voc")
+# --- the scale words of de-DE and oc-FR -----------------------------------
+page = read("docs/voice-commands.md")
+for lang, sentence, voc, works in (
+        ("de-DE", "in langer skala", "long_scale", False),
+        ("de-DE", "in kurzer skala", "short_scale", False),
+        ("de-DE", "mittels langer skala", "long_scale", False),
+        ("de-DE", "mittels kurzer skala", "short_scale", False),
+        ("oc-FR", "amb l'escala longa", "long_scale", False),
+        ("oc-FR", "amb l'escala corta", "short_scale", False),
+        ("oc-FR", "en escala longa", "long_scale", True),
+        ("oc-FR", "en escala corta", "short_scale", True)):
+    check(f'"{sentence}"' in page, f"voice-commands.md: '{sentence}' is missing")
+    check(any(s.endswith(sentence) for s in samples(lang)), f"{lang}: no sample with '{sentence}'")
+    check(has_voc(sentence, lang, voc) == works,
+          f"{lang}: the page is wrong about '{sentence}' and {voc}.voc")
+
+# --- counting.md examples -------------------------------------------------
+counting = read("docs/counting.md")
+unit = read("test/unittests/test_count_target.py")
+check('"count from one to three" stops at 3' in counting
+      and '("en-US", "count from one to three", 3)' in unit,
+      "counting.md: 'count from one to three' is not the test_count_target.py row")
+check('"count to half a dozen" counts to 6' in counting
+      and effect("count to half a dozen", ["one", "two", "three", "four", "five", "six"]),
+      "counting.md: 'count to half a dozen' is not the effect test row")
+check("It takes the last number" in counting and "return mentions[-1]" in source,
+      "counting.md: the source does not take the last number")
+check("It drops the decimal part" in counting and "int(Fraction(mention.value))" in source,
+      "counting.md: the source does not drop the decimal part")
 
 # --- languages ------------------------------------------------------------
 shipped = {d.name for d in LOCALE.iterdir() if d.is_dir()}
